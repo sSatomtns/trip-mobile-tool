@@ -1,6 +1,6 @@
 // claudeにより作成
 import prisma from "@/lib/prisma";
-import { createTrip } from "./actions";
+import { createTrip, deleteTrip } from "./actions";
 
 export default async function TripsPage() {
   const trips = await prisma.trip.findMany({
@@ -53,6 +53,11 @@ export default async function TripsPage() {
                   メモ: {trip.memo}
                 </>
               )}
+              <br />
+              <form action={deleteTrip}>
+                <input type="hidden" name="id" value={trip.id} />
+                <button type="submit">削除</button>
+              </form>
             </li>
           ))}
         </ul>

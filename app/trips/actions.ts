@@ -33,3 +33,20 @@ export async function createTrip(formData: FormData) {
 
   revalidatePath("/trips");
 }
+
+// 自力で作成
+export async function deleteTrip(formData: FormData) {
+  const deleteId = formData.get("id");
+
+  if (typeof deleteId !== "string" || deleteId.trim().length === 0) {
+    throw new Error("削除対象のIDが見つかりません。");
+  }
+
+  await prisma.trip.delete({
+    where: {
+      id: deleteId,
+    },
+  });
+
+  revalidatePath("/trips");
+}
