@@ -1,5 +1,5 @@
-// claudeにより作成
 import prisma from "@/lib/prisma";
+import Link from "next/link";
 import { createTrip, deleteTrip } from "./actions";
 
 export default async function TripsPage() {
@@ -36,7 +36,7 @@ export default async function TripsPage() {
         <ul>
           {trips.map((trip) => (
             <li key={trip.id} style={{ marginBottom: "12px" }}>
-              <strong>{trip.title}</strong>
+              <Link href={`/trips/${trip.id}`}>{trip.title}</Link>
               <br />
               {trip.destination ?? "行き先未定"}
               <br />
