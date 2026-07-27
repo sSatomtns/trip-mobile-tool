@@ -1,4 +1,3 @@
-// claudeにより作成
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -34,7 +33,6 @@ export async function createTrip(formData: FormData) {
   revalidatePath("/trips");
 }
 
-// 自力で作成
 export async function deleteTrip(formData: FormData) {
   const deleteId = formData.get("id");
 
@@ -45,6 +43,43 @@ export async function deleteTrip(formData: FormData) {
   await prisma.trip.delete({
     where: {
       id: deleteId,
+    },
+  });
+
+  revalidatePath("/trips");
+}
+
+export async function editTrip(formData: FormData) {
+  const editId = formData.get("id");
+  const title = formData.get("title");
+  const destination = formData.get("destination");
+  const startDate = formData.get("startDate");
+  const endDate = formData.get("endDate");
+  const memo = formData.get("memo");
+
+  if (typeof editId !== "string" || editId.trim().length === 0) {
+    throw new Error("編集対象のIDが見つかりません。");
+  }
+
+  if (typeof title !== "string" || title.trim().length === 0) {
+    throw new Error("旅行名を入力してください。");
+  }
+
+  await prisma.trip.update({
+    where: {
+      id: editId,
+    },
+    data: {
+      title: title.trim(),
+      destination:
+        typeof destination === "string" && destination.trim()
+          ? destination.trim()
+          : null,
+      startDate:
+        typeof startDate === "string" && startDate ? new Date(startDate) : null,
+      endDate:
+        typeof endDate === "string" && endDate ? new Date(endDate) : null,
+      memo: typeof memo === "string" && memo.trim() ? memo.trim() : null,
     },
   });
 

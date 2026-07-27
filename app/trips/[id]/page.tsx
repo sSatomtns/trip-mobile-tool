@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { editTrip } from "./../actions";
 
 export default async function TripDetailPage({
   params,
@@ -17,23 +18,53 @@ export default async function TripDetailPage({
   }
   return (
     <>
-      <strong>{trip.title}</strong>
-      <br />
-      <p>行先：{trip.destination ?? "未定"}</p>
-      <br />
-      <p>
-        {trip.startDate
-          ? "開始日：" + new Date(trip.startDate).toLocaleDateString("ja-JP")
-          : "開始日未定"}
-      </p>
-      <br />
-      <p>
-        {trip.endDate
-          ? "終了日：" + new Date(trip.endDate).toLocaleDateString("ja-JP")
-          : "終了日未定"}
-      </p>
-      <br />
-      <p>メモ：{trip.memo ?? "未記入"}</p>
+      <h1>旅行詳細・編集画面</h1>
+      <form action={editTrip} style={{ marginBottom: "24px" }}>
+        <div>
+          <input
+            name="title"
+            placeholder="旅行名(必須)"
+            defaultValue={trip.title}
+            required
+          />
+        </div>
+        <div>
+          <input
+            name="destination"
+            placeholder="行き先"
+            defaultValue={trip.destination ?? ""}
+          />
+        </div>
+        <div>
+          <input
+            name="startDate"
+            type="date"
+            defaultValue={
+              trip.startDate
+                ? new Date(trip.startDate).toISOString().slice(0, 10)
+                : ""
+            }
+          />
+          <input
+            name="endDate"
+            type="date"
+            defaultValue={
+              trip.endDate
+                ? new Date(trip.endDate).toISOString().slice(0, 10)
+                : ""
+            }
+          />
+        </div>
+        <div>
+          <textarea
+            name="memo"
+            placeholder="メモ"
+            defaultValue={trip.memo ?? ""}
+          />
+        </div>
+        <input type="hidden" name="id" value={trip.id} />
+        <button type="submit">更新</button>
+      </form>
     </>
   );
 }
