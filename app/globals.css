@@ -1,26 +1,253 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #16202b;
+  --paper: #f5f2e9;
+  --paper-raised: #ffffff;
+  --stamp: #c8862b;
+  --teal: #2f6b66;
+  --line: #d8d2c0;
+  --danger: #b23a34;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.app-header h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.app-header .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+/* フォーム(登録・編集共通) */
+.trip-form {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 2px rgba(22, 32, 43, 0.06);
+}
+
+.trip-form .field {
+  margin-bottom: 14px;
+}
+
+.trip-form label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 6px;
+}
+
+.trip-form input,
+.trip-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.trip-form input:focus,
+.trip-form textarea:focus {
+  outline: 2px solid var(--stamp);
+  outline-offset: 1px;
+}
+
+.trip-form .date-row {
+  display: flex;
+  gap: 10px;
+}
+
+.trip-form textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+/* ボタン */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:hover {
+  background: var(--teal);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--paper);
+}
+
+/* 旅行一覧 */
+.trip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--teal);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* 搭乗券風カード(サイン要素) */
+.ticket {
+  position: relative;
+  display: flex;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(22, 32, 43, 0.06);
+}
+
+.ticket__main {
+  flex: 1;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.ticket__title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.ticket__title:hover {
+  color: var(--teal);
+}
+
+.ticket__destination {
+  font-size: 14px;
+  color: #4b5560;
+  margin: 0 0 6px;
+}
+
+.ticket__memo {
+  font-size: 13px;
+  color: #6b7580;
+  margin: 6px 0 0;
+}
+
+/* ミシン目 + 半券部分 */
+.ticket__stub {
+  position: relative;
+  width: 108px;
+  flex-shrink: 0;
+  padding: 16px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-left: 2px dashed var(--paper);
+}
+
+.ticket__stub::before,
+.ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+
+.ticket__stub::before {
+  top: -6px;
+}
+
+.ticket__stub::after {
+  bottom: -6px;
+}
+
+.ticket__stub .label {
+  opacity: 0.7;
+  letter-spacing: 0.06em;
+}
+
+.ticket__stub .value {
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.ticket__delete-form {
+  margin-top: 4px;
 }
